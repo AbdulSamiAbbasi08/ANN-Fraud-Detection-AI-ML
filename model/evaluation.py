@@ -1,7 +1,4 @@
-# ============================================================
-# STEP 5 — Model Evaluation
-# ANN Fraud Detection System
-# ============================================================
+
 
 import pandas as pd
 import numpy as np
@@ -40,9 +37,7 @@ print("Model loaded ✓\n")
 y_pred_prob = model.predict(X_test)
 y_pred = (y_pred_prob > 0.5).astype(int).flatten()
 
-# ============================================================
-# STEP 5.1 — Print Metrics
-# ============================================================
+
 
 acc  = accuracy_score(y_test, y_pred)
 prec = precision_score(y_test, y_pred)
@@ -61,9 +56,7 @@ print("=" * 40)
 print("\nDetailed Classification Report:")
 print(classification_report(y_test, y_pred, target_names=['Legit', 'Fraud']))
 
-# ============================================================
-# STEP 5.2 — Confusion Matrix
-# ============================================================
+
 
 cm = confusion_matrix(y_test, y_pred)
 
@@ -79,9 +72,7 @@ plt.savefig('plots/confusion_matrix.png')
 plt.show()
 print("\nConfusion Matrix saved as plots/confusion_matrix.png")
 
-# ============================================================
-# STEP 5.3 — Explain Confusion Matrix
-# ============================================================
+
 
 tn, fp, fn, tp = cm.ravel()
 print("\nConfusion Matrix Breakdown:")
